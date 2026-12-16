@@ -1,0 +1,42 @@
+Test Case ID,Test Suite,Test Scenario,Test Steps,Expected Result,Priority,Test Type,Status
+TC-01,Authentication & Account,Verify successful new user registration with valid details,"1. Open the Online Book Store homepage.
+2. Click on 'Register'.
+3. Enter full name, a new email address, and a valid password (8+ characters).
+4. Click 'Create Account'.",User account is created successfully and user is redirected to the login or homepage.,High,Smoke,Pass
+TC-02,Authentication & Account,Verify registration fails when using an already registered email,"1. Navigate to the Registration page.
+2. Enter a valid name and password.
+3. Enter an email address that is already registered.
+4. Click 'Create Account'.",System prevents registration and shows 'Email is already registered' error message.,Medium,Negative,Pass
+TC-03,Authentication & Account,Verify registered user login with valid credentials,"1. Go to the Login page.
+2. Enter registered email and valid password.
+3. Click 'Login'.",User logs in successfully and sees their account profile menu on the homepage.,High,Smoke,Pass
+TC-04,Authentication & Account,Verify login fails with an incorrect password,"1. Go to the Login page.
+2. Enter a valid registered email.
+3. Enter an invalid password.
+4. Click 'Login'.",Login fails and system displays 'Invalid email or password'.,High,Negative,Pass
+TC-05,Catalog & Search,Verify browsing book catalog and filtering by category,"1. Open the bookstore homepage.
+2. Click 'Browse Catalog'.
+3. Filter books by selecting 'Computer Science' category.","Only books under 'Computer Science' are displayed with cover image, title, author, and price.",High,Regression,Pass
+TC-06,Catalog & Search,Verify searching for an existing book by title,"1. Click on the homepage search bar.
+2. Type 'Clean Code' and press Enter.",Matching book results for 'Clean Code' appear within 2 seconds.,High,Smoke,Pass
+TC-07,Catalog & Search,Verify search behavior when no matching books exist,"1. Click on the homepage search bar.
+2. Enter 'UnknownBook999XYZ' and submit search.",System displays 'No books found matching your search' without crashing.,Low,Negative,Pass
+TC-08,Catalog & Search,Verify viewing complete book details page,"1. Find any book in the catalog or search results.
+2. Click on the book title or cover image.","Book Details page opens displaying title, author, description, ISBN, price, and stock status.",High,Automation Candidate,Pass
+TC-09,Shopping Cart,Verify adding an in-stock book to the shopping cart,"1. Open the details page of an in-stock book.
+2. Keep quantity as 1 and click 'Add to Cart'.",Book is added to the cart and the cart badge count increases by 1.,High,Smoke,Pass
+TC-10,Shopping Cart,Verify updating item quantity and subtotal calculation in cart,"1. Open the Shopping Cart containing 1 book priced at $25.00.
+2. Change quantity from 1 to 2.",Quantity updates to 2 and cart subtotal automatically updates to $50.00.,Medium,Automation Candidate,Fail
+TC-11,Shopping Cart,Verify removing a book from the shopping cart,"1. Open the Shopping Cart with two different books.
+2. Click 'Remove' next to one of the books.",Selected book is removed and cart total recalculates for the remaining book.,Medium,Regression,Pass
+TC-12,Shopping Cart,Verify user cannot add an out-of-stock book to the cart,"1. Open the details page of a book marked 'Out of Stock'.
+2. Try to click 'Add to Cart'.",'Add to Cart' button is disabled and shows 'Out of Stock'.,Medium,Negative,Pass
+TC-13,Checkout & Orders,Verify completing checkout and generating order confirmation,"1. Log in with a registered user having an in-stock book in the cart.
+2. Click 'Proceed to Checkout'.
+3. Enter valid shipping address and test payment details.
+4. Click 'Place Order'.","Payment succeeds, a unique Order ID is generated, and Order Confirmation page is shown.",High,Smoke,Pass
+TC-14,Checkout & Orders,Verify checkout validation when shipping address is left blank,"1. Log in and open Checkout with a book in the cart.
+2. Leave the Shipping Address field empty.
+3. Click 'Place Order'.",Order is not placed and a validation message prompts the user to enter a shipping address.,Medium,Negative,Pass
+TC-15,Checkout & Orders,Verify placed order appears in user order history,"1. Place a valid order.
+2. Open 'My Account' -> 'Order History'.",Placed order appears at the top of Order History with correct Order ID and total.,Medium,Regression,Blocked
